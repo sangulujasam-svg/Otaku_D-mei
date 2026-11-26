@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otaku Dōmei - Greed Dōmei</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>OTAKU <span>DŌMEI</span></h1>
+      <p id="player-rank-sub" class="sub-rank">Niv. 1 • Aspirant de l'Île</p>
+    </div>
+    <div class="score-badge">XP : <span id="user-xp">0</span></div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab active" onclick="showTab('accueil', this)">Accueil</button>
+    <button class="tab" onclick="showTab('quiz', this)">Quiz</button>
+    <button class="tab" onclick="showTab('quetes', this)">Quêtes</button>
+    <button class="tab" onclick="showTab('classement', this)">Classement</button>
+    <button class="tab" onclick="showTab('reglages', this)">Réglages</button>
+  </nav>
+
+  <main class="container">
+    <!-- ACCUEIL -->
+    <section id="accueil" class="page active">
+      <div class="banner" id="event-banner">RAPPEL : Chargement...</div>
+
+      <!-- PROGRESSION NIVEAU INFINI -->
+      <div class="quiz-box">
+        <div class="quiz-header">
+          <strong id="level-label">Niveau 1 (∞)</strong>
+          <span id="title-label" class="tag">Aspirant de l'Île</span>
+        </div>
+        <div class="progress-track">
+          <div id="xp-progress-bar" class="progress-fill"></div>
+        </div>
+        <p id="xp-next-info" class="small-muted"></p>
+      </div>
+
+      <div class="info-pills">
+        <span id="event-mode">🌐 100 % En ligne</span>
+        <span id="event-time">🕒 Horaire</span>
+      </div>
+      <div class="info-pills">
+        <span id="event-fee">🎟️ Accès</span>
+      </div>
+
+      <!-- HISTOIRE -->
+      <div class="quiz-box">
+        <h3 class="box-title" id="story-title">📖 Histoire</h3>
+        <p id="story-text" class="body-text"></p>
+      </div>
+
+      <!-- RÈGLES DU JEU -->
+      <div class="quiz-box">
+        <h3 class="box-title">📜 Règles du jeu</h3>
+        <ul id="rules-list" class="rules-list"></ul>
+      </div>
+
+      <h3 class="section-title">Accès rapides</h3>
+      <div class="grid-cards">
+        <div class="card" onclick="showTab('quiz', document.querySelectorAll('.tab')[1])">
+          <h3>🎯 Quiz & Épreuves</h3>
+          <p id="quiz-count-info">Questions disponibles</p>
+        </div>
+        <div class="card" onclick="showTab('quetes', document.querySelectorAll('.tab')[2])">
+          <h3>🧭 Quêtes</h3>
+          <p id="quest-count-info">Défis disponibles</p>
+        </div>
+      </div>
+
+      <footer class="footer-box">
+        <strong id="footer-brand">OTAKU DŌMEI</strong>
+        <p id="footer-contact">💬 Contact</p>
+      </footer>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+      <div class="quiz-box">
+        <div class="quiz-header">
+          <span id="question-count">Question 1</span>
+          <span id="question-category" class="tag">Anime</span>
+        </div>
+        <h2 id="question-text">Chargement...</h2>
+        <div id="options-container" class="options"></div>
+        <p id="feedback"></p>
+        <button id="restart-btn" class="action-btn hidden" onclick="restartQuiz()">Rejouer le Quiz</button>
+      </div>
+    </section>
+
+    <!-- QUÊTES -->
+    <section id="quetes" class="page">
+      <h3 class="section-title">Quêtes disponibles</h3>
+      <div id="quests-container"></div>
+    </section>
+
+    <!-- CLASSEMENT (4 CLASSEMENTS) -->
+    <section id="classement" class="page">
+      <h3 class="section-title">Classements Greed Dōmei</h3>
+
+      <div class="lb-switch">
+        <button class="lb-btn active" onclick="selectLeaderboard('general', this)">Général ∞</button>
+        <button class="lb-btn" onclick="selectLeaderboard('evenement', this)">Événement</button>
+        <button class="lb-btn" onclick="selectLeaderboard('quiz', this)">Quiz</button>
+        <button class="lb-btn" onclick="selectLeaderboard('quetes', this)">Quêtes</button>
+      </div>
+
+      <p id="lb-description" class="small-muted"></p>
+      <ul id="leaderboard-list" class="leaderboard"></ul>
+    </section>
+
+    <!-- RÉGLAGES JOUEUR -->
+    <section id="reglages" class="page">
+      <h3 class="section-title">Réglages du joueur</h3>
+      <div class="quiz-box">
+        <label for="player-name-input">Ton pseudo Otaku :</label>
+        <input type="text" id="player-name-input" placeholder="Ex: Sasuke_Dōmei" />
+        <button class="action-btn" onclick="savePlayerSettings()">Enregistrer le pseudo</button>
+        <button class="action-btn danger" onclick="resetProgress()">Réinitialiser mon score</button>
+        <p id="settings-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<link rel="stylesheet" href="style.css" />
+
+    
